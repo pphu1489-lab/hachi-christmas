@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sugarcube's Christmas Wonderland ♡</title>
+<style>
+:root{--pink:#e8b9c8;--deep:#8d5e75;--berry:#a94e69;--cream:#fffaf2;--mint:#b9d2c1;--gold:#d8b875;--ink:#674b5b}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Georgia,serif;color:var(--ink)}
+body{background:radial-gradient(circle at 12% 12%,#fff 0 2px,transparent 3px),linear-gradient(145deg,#fffaf3,#fbe8ed 55%,#eaf3eb);overflow-x:hidden}
+#snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:20}.flake{position:absolute;top:-25px;color:white;text-shadow:0 1px 6px #c58da2;animation:fall linear infinite}@keyframes fall{to{transform:translateY(110vh) rotate(300deg)}}
+.twinkle{position:fixed;pointer-events:none;color:#d8b875;animation:twinkle 2s ease-in-out infinite alternate}@keyframes twinkle{to{opacity:.25;transform:scale(.7)}}
+header{display:flex;justify-content:space-between;align-items:center;padding:17px 6vw;position:relative;z-index:2}.brand{font:10px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#9d7586}.music{border:1px solid #ddb9c5;background:#fff9;border-radius:30px;padding:9px 13px;color:var(--deep);font-size:12px;cursor:pointer}
+.wrap{min-height:calc(100vh - 60px);display:grid;place-items:center;padding:15px 16px 38px}
+.deck{width:min(880px,100%);position:relative}
+.slide{display:none;min-height:min(690px,calc(100vh - 120px));background:#fffaf0eF;border:1px solid #e7cbd3;border-radius:28px;box-shadow:0 22px 70px #946d7d20;position:relative;overflow:hidden;padding:clamp(28px,6vw,65px);text-align:center;animation:pop .45s ease}
+.slide.active{display:flex;flex-direction:column;align-items:center;justify-content:center}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:none}}
+.slide:before{content:"";position:absolute;inset:12px;border:1px dashed #e4c2cc;border-radius:20px;pointer-events:none}
+.corner{position:absolute;font-size:35px;opacity:.8}.tl{top:20px;left:23px}.tr{top:20px;right:23px}.bl{bottom:18px;left:24px}.br{bottom:18px;right:24px}
+.kicker{font:10px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#ad8292;margin-bottom:15px}
+h1{font-size:clamp(48px,9vw,86px);line-height:.98;font-weight:400;color:var(--deep);margin:8px 0 18px}h1 em{display:block;color:#c17d96;font-weight:400}
+h2{font-size:clamp(31px,6vw,52px);font-weight:400;color:var(--deep);margin:5px 0 15px}
+p{font:14px/1.9 Arial,sans-serif;color:#886f7d;max-width:580px;margin:0 auto 17px}
+.big-icon{font-size:clamp(56px,10vw,90px);margin:8px 0 15px;filter:drop-shadow(0 7px 5px #c58da233)}
+.btn{border:1px solid #c58da2;background:#fff;color:var(--deep);border-radius:30px;padding:13px 22px;cursor:pointer;font:11px Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;transition:.2s;margin:6px}.btn.primary{background:#b87590;color:white;border-color:#b87590}.btn:hover{transform:translateY(-3px);box-shadow:0 7px 15px #b8759033}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:15px 0}.pill{background:#f8e8ed;border:1px solid #ebcbd5;border-radius:22px;padding:9px 14px;font:12px Arial,sans-serif;color:#986c80}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(620px,100%);margin:16px auto}.mini{background:#fff;border:1px solid #efd6dd;border-radius:18px;padding:17px 13px}.mini b{display:block;color:#98677e;font-size:17px;font-weight:400;margin:5px}.mini span{font-size:27px}.mini small{font:12px/1.6 Arial,sans-serif;color:#967e89}
+.letter{max-width:650px;background:#fff;border:1px solid #efd6dd;border-radius:20px;padding:24px 27px;text-align:left;box-shadow:0 8px 25px #a8798c10}.letter p{margin:0 0 12px}.letter .sign{color:#ae6f88;font-family:Georgia,serif;font-style:italic;font-size:18px}
+.gamebox{width:min(600px,100%);background:#fff;border:1px solid #efd6dd;border-radius:20px;padding:22px}.question{font-size:20px;color:#865a70;margin-bottom:15px}.answers{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}.answer{border:1px solid #e1bdca;border-radius:22px;background:#fff8fa;color:#865a70;padding:11px 14px;cursor:pointer;font:12px Arial,sans-serif}.answer:hover{background:#f8e5ec}.feedback{font:13px/1.7 Arial,sans-serif;color:#a26f85;min-height:28px;margin-top:14px}
+.giftbox{width:145px;height:115px;background:#d98da6;border-radius:10px;position:relative;margin:22px auto;cursor:pointer;box-shadow:0 12px 20px #b8759033;transition:.3s}.giftbox:before{content:"";position:absolute;left:60px;top:0;width:24px;height:115px;background:#f9e8bc}.giftbox:after{content:"";position:absolute;left:-8px;top:-17px;width:161px;height:28px;border-radius:7px;background:#c87995;border:3px solid #fff0d7}.bow{position:absolute;z-index:2;top:-38px;left:45px;font-size:48px;color:#d8b875}.giftbox:hover{transform:rotate(-4deg) scale(1.04)}
+.progress{height:5px;background:#f1dce3;border-radius:9px;overflow:hidden;margin:18px auto 0;width:min(350px,75%)}.bar{height:100%;width:0;background:linear-gradient(90deg,#d58da6,#c6b48b);transition:width .3s}
+.controls{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:16px}.arrow{width:42px;height:42px;border-radius:50%;border:1px solid #d9b6c3;background:#fff;color:#98677e;font-size:19px;cursor:pointer}.dots{display:flex;gap:7px}.dot{width:7px;height:7px;border-radius:50%;border:0;background:#e5c8d1;padding:0;cursor:pointer}.dot.active{background:#a96f86;transform:scale(1.35)}
+.counter{font:10px Arial,sans-serif;letter-spacing:2px;color:#a88794;margin-top:9px}
+footer{text-align:center;color:#a18491;font:10px Arial,sans-serif;letter-spacing:2px;padding:0 10px 20px}
+@media(max-width:560px){.slide{min-height:calc(100vh - 125px);padding:34px 22px}.cards{grid-template-columns:1fr 1fr}.mini{padding:13px 8px}.letter{padding:18px}.corner{font-size:25px}.controls{margin-top:12px}}
+</style></head>
+<body>
+<div id="snow"></div>
+<header><div class="brand">♡ Sugarplum Post Office · North Pole</div><button class="music" id="musicBtn" onclick="toggleMusic()">♫ Little jingle: off</button></header>
+<div class="wrap"><div class="deck">
+<section class="slide active">
+<span class="corner tl">🎀</span><span class="corner tr">❄️</span><span class="corner bl">🍬</span><span class="corner br">🧸</span>
+<div class="kicker">A little Christmas world made just for you</div><div class="big-icon">🎄</div>
+<h1>Merry Christmas,<em>Hachi ♡</em></h1>
+<p>Welcome to your very own sugar-sweet Christmas slideshow! A tiny place full of snowflakes, treats, silly games and big-sibling love.</p>
+<div class="pills"><span class="pill">✨ cosy magic</span><span class="pill">🍓 sweet treats</span><span class="pill">🎁 little surprises</span></div>
+<button class="btn primary" onclick="nextSlide()">Let's go, Sugarcube! →</button>
+</section>
+<section class="slide">
+<span class="corner tl">☃️</span><span class="corner tr">⭐</span><div class="kicker">Slide 02 · Winter wishes</div><div class="big-icon">❄️</div>
+<h2>Dear little snowflake...</h2><p>May your Christmas be as soft as fresh snow, as warm as a mug of cocoa, and as sparkly as the lights on a Christmas tree.</p>
+<div class="cards">
+<div class="mini"><span>🍪</span><b>Sweet moments</b><small>Lots of treats and happy little surprises.</small></div>
+<div class="mini"><span>🧣</span><b>Cosy days</b><small>Warm blankets and peaceful afternoons.</small></div>
+<div class="mini"><span>🌟</span><b>Bright wishes</b><small>New memories and lovely adventures.</small></div>
+<div class="mini"><span>💗</span><b>Kind people</b><small>People who make you feel appreciated.</small></div>
+</div><button class="btn primary" onclick="nextSlide()">Next little moment →</button>
+</section>
+<section class="slide">
+<span class="corner tl">💌</span><span class="corner tr">🌷</span><div class="kicker">Slide 03 · A note from your big sibling</div>
+<h2>For my Sugarcube</h2><div class="letter">
+<p>Dear Hachi,</p>
+<p>Merry Christmas, sugarcube! I made this little slideshow because I wanted to give you something sweet and remind you that you're appreciated.</p>
+<p>You're like a little sister to me, and I hope you never forget that you deserve kindness, patience, laughter, and people who cheer you on. Keep being curious, keep finding things that make you happy, and never feel like you have to change who you are to be worth caring about.</p>
+<p>I hope the coming year brings you lovely surprises, new memories, good friends, and plenty of reasons to smile. Take care of yourself, tiny menace. Your unofficial big-sibling department is rooting for you!</p>
+<p class="sign">With lots of big-sibling affection,<br>Your unofficial big sibling ♡</p>
+</div><button class="btn primary" onclick="nextSlide()">Awww, next! →</button>
+</section>
+<section class="slide">
+<span class="corner tl">🧁</span><span class="corner tr">🍭</span><div class="kicker">Slide 04 · Santa's sweet shop</div><div class="big-icon">🍬</div>
+<h2>Pick your Christmas treat!</h2><p>Choose one. This is a very important scientific survey conducted by the elves.</p>
+<div class="pills"><button class="answer" onclick="treat('🍫 Hot chocolate')">🍫 Hot chocolate</button><button class="answer" onclick="treat('🍪 Gingerbread cookies')">🍪 Gingerbread cookies</button><button class="answer" onclick="treat('🍓 Strawberry candy')">🍓 Strawberry candy</button><button class="answer" onclick="treat('🧁 Christmas cupcakes')">🧁 Christmas cupcakes</button></div>
+<div class="feedback" id="treatResult">Your chosen treat will appear here ♡</div><button class="btn primary" onclick="nextSlide()">Continue →</button>
+</section>
+<section class="slide">
+<span class="corner tl">🧝</span><span class="corner tr">🔔</span><div class="kicker">Slide 05 · North Pole elf academy</div>
+<h2>Christmas cutie quiz!</h2><p>Three silly questions. Let's see if Sugarcube can earn an official elf badge.</p>
+<div class="gamebox"><div class="question" id="question">1. What is the best snow-day activity?</div><div class="answers" id="answers"><button class="answer" onclick="answer(0)">Build a snowman ☃️</button><button class="answer" onclick="answer(1)">Hot cocoa & blankets ☕</button><button class="answer" onclick="answer(2)">Steal Santa's sleigh 🛷</button></div><div class="feedback" id="feedback">Score: 0 / 3 · Choose your destiny!</div><button class="btn" id="nextQ" style="display:none" onclick="nextQuestion()">Next question →</button></div>
+</section>
+<section class="slide">
+<span class="corner tl">🎁</span><span class="corner tr">✨</span><div class="kicker">Slide 06 · A present for you</div>
+<h2>Something is hiding under the tree...</h2><p>Tap the present to unwrap your little surprise. Go on, Sugarcube!</p>
+<div class="giftbox" onclick="openGift()" role="button" aria-label="Open present"><span class="bow">🎀</span></div>
+<div class="feedback" id="giftMessage">Psst... tap the present!</div>
+<button class="btn primary" onclick="nextSlide()">One last page →</button>
+</section>
+<section class="slide">
+<span class="corner tl">💗</span><span class="corner tr">🌟</span><div class="kicker">The final page · A tiny certificate</div><div class="big-icon">🏅</div>
+<h2>Official Sugarcube Award</h2><p>This certificate is proudly presented to</p><h1 style="font-size:clamp(42px,8vw,68px);margin:5px 0">Hachi</h1>
+<p>For being a wonderful little sister-figure, an honorary member of the Christmas crew, and someone who deserves kindness, laughter and all the good things.</p>
+<div class="pills"><span class="pill">Certified cutie ♡</span><span class="pill">North Pole approved</span><span class="pill">Big-sibling loved</span></div>
+<div class="big-icon" style="font-size:42px">🎄🎀❄️</div><p style="font-style:italic">Merry Christmas, Sugarcube. Keep sparkling in your own way. ♡</p>
+<button class="btn" onclick="goTo(0)">↻ Replay the slideshow</button>
+</section>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="controls"><button class="arrow" onclick="prevSlide()" aria-label="Previous slide">‹</button><div class="dots" id="dots"></div><button class="arrow" onclick="nextSlide()" aria-label="Next slide">›</button></div>
+<div class="counter" id="counter">01 / 07</div>
+</div></div>
+<footer>MADE WITH CARE FOR HACHI · YOUR VERY OWN CHRISTMAS CORE ♡</footer>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let current=0;
+const dots=document.getElementById('dots');
+slides.forEach((_,i)=>{let b=document.createElement('button');b.className='dot'+(i===0?' active':'');b.setAttribute('aria-label','Go to slide '+(i+1));b.onclick=()=>goTo(i);dots.appendChild(b)});
+function goTo(i){current=(i+slides.length)%slides.length;slides.forEach((s,n)=>s.classList.toggle('active',n===current));[...dots.children].forEach((d,n)=>d.classList.toggle('active',n===current));document.getElementById('counter').textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');document.getElementById('bar').style.width=((current+1)/slides.length*100)+'%'}
+function nextSlide(){goTo(current+1)}function prevSlide(){goTo(current-1)}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')nextSlide();if(e.key==='ArrowLeft')prevSlide()});
+const snow=document.getElementById('snow');for(let i=0;i<45;i++){let f=document.createElement('span');f.className='flake';f.textContent=Math.random()>.5?'❄':'✧';f.style.left=Math.random()*100+'%';f.style.animationDuration=(7+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*17)+'s';f.style.fontSize=(9+Math.random()*16)+'px';snow.appendChild(f)}
+function treat(t){document.getElementById('treatResult').textContent='Excellent choice! '+t+' has been added to the imaginary Christmas snack table. ♡'}
+const qs=[
+{q:'1. What is the best snow-day activity?',a:['Build a snowman ☃️','Hot cocoa & blankets ☕',"Steal Santa's sleigh 🛷"],c:1,yes:'Correct! Cosy mode activated.',no:'Tempting, but cosy cocoa wins!'},
+{q:'2. What should an elf do after a busy day?',a:['Take a break 🧸','Sort 10,000 candy canes 🍬','Do Santa’s paperwork 📋'],c:0,yes:'Correct. Even elves need rest!',no:'Nooo, give that elf a blanket and a break.'},
+{q:'3. What is Sugarcube’s Christmas mission?',a:['Run the North Pole','Enjoy the holiday 💗','Eat every gingerbread house'],c:1,yes:'Exactly! Your job is to enjoy Christmas.',no:'Santa says your only duty is holiday happiness.'}
+];let qi=0,score=0,locked=false;
+function renderQ(){let q=qs[qi];document.getElementById('question').textContent=q.q;document.getElementById('answers').innerHTML=q.a.map((a,i)=>`<button class="answer" onclick="answer(${i})">${a}</button>`).join('');document.getElementById('feedback').textContent='Score: '+score+' / 3';document.getElementById('nextQ').style.display='none';locked=false}
+function answer(i){if(locked)return;locked=true;let q=qs[qi];if(i===q.c)score++;document.getElementById('feedback').textContent=(i===q.c?q.yes:q.no)+' Score: '+score+' / 3';document.getElementById('nextQ').textContent=qi===2?'See your result ✧':'Next question →';document.getElementById('nextQ').style.display='inline-block'}
+function nextQuestion(){if(qi<2){qi++;renderQ()}else{document.getElementById('question').textContent='You scored '+score+' / 3!';document.getElementById('answers').innerHTML='<button class="answer" onclick="qi=0;score=0;renderQ()">Play again ↻</button>';document.getElementById('feedback').textContent=score===3?'Perfect score! Santa is giving you an elf promotion.':'You passed the Christmas vibe check. Santa approves!';document.getElementById('nextQ').style.display='none'}}
+function openGift(){document.getElementById('giftMessage').textContent='SURPRISE, SUGARCUBE! 🎀 You are appreciated, you are worth cheering for, and your unofficial big sibling is sending you the biggest Christmas wishes. ♡'}
+let audioCtx=null,osc=null,musicOn=false;
+function toggleMusic(){const btn=document.getElementById('musicBtn');if(!musicOn){try{audioCtx=new(window.AudioContext||window.webkitAudioContext)();let notes=[523.25,659.25,783.99,659.25,587.33,698.46,783.99];let index=0;function play(){if(!musicOn)return;let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=notes[index++%notes.length];g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.035,audioCtx.currentTime+.04);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.28);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.3);setTimeout(play,360)}musicOn=true;play();btn.textContent='♫ Little jingle: on'}catch(e){btn.textContent='♫ Audio unavailable'}}else{musicOn=false;if(audioCtx)audioCtx.close();btn.textContent='♫ Little jingle: off'}}
+</script></body></html>
